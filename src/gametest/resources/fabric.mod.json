@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "blade-test",
+  "version": "1.0.0",
+  "name": "BLADE tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.blade.test.BladeClientTest"]
+  },
+  "depends": { "blade": "*" }
+}

@@ -1,0 +1,86 @@
+package dev.blade.gui;
+
+/** Codepoints of the bundled Lucide icon subset (assets/blade/font/icons.ttf). */
+public final class Icons {
+	public static final String SWORDS = "\ue2b4";
+	public static final String SWORD = "\ue2b3";
+	public static final String FOOTPRINTS = "\ue3bd";
+	public static final String WIND = "\ue1b0";
+	public static final String EYE = "\ue0be";
+	public static final String EYE_OFF = "\ue0bf";
+	public static final String MONITOR = "\ue121";
+	public static final String SETTINGS_2 = "\ue245";
+	public static final String PALETTE = "\ue1dd";
+	public static final String LAYOUT_DASHBOARD = "\ue1c1";
+	public static final String SEARCH = "\ue155";
+	public static final String CHEVRON_RIGHT = "\ue073";
+	public static final String CHEVRON_DOWN = "\ue071";
+	public static final String CHEVRON_LEFT = "\ue072";
+	public static final String ARROW_LEFT = "\ue04c";
+	public static final String X = "\ue1b2";
+	public static final String CHECK = "\ue070";
+	public static final String ROTATE_CCW = "\ue14c";
+	public static final String SAVE = "\ue151";
+	public static final String TRASH_2 = "\ue18e";
+	public static final String COPY = "\ue0a2";
+	public static final String PLUS = "\ue141";
+	public static final String DOWNLOAD = "\ue0b6";
+	public static final String UPLOAD = "\ue19e";
+	public static final String FOLDER_OPEN = "\ue247";
+	public static final String GRID_3X3 = "\ue0ec";
+	public static final String MAGNET = "\ue2b5";
+	public static final String GAUGE = "\ue1bf";
+	public static final String MOUSE_POINTER_CLICK = "\ue124";
+	public static final String WIFI = "\ue1ae";
+	public static final String MAP_PIN = "\ue115";
+	public static final String COMPASS = "\ue09f";
+	public static final String KEYBOARD = "\ue284";
+	public static final String SHIELD = "\ue15c";
+	public static final String FLASK_CONICAL = "\ue0da";
+	public static final String ZAP = "\ue1b4";
+	public static final String CLOCK = "\ue08b";
+	public static final String TREES = "\ue2f5";
+	public static final String SERVER = "\ue157";
+	public static final String CROSSHAIR = "\ue0b0";
+	public static final String FLAME = "\ue0d7";
+	public static final String CHART_COLUMN = "\ue2a3";
+	public static final String TARGET = "\ue184";
+	public static final String TIMER = "\ue1e0";
+	public static final String BELL = "\ue05d";
+	public static final String ARROW_UP = "\ue04e";
+	public static final String USER = "\ue19f";
+	public static final String USERS = "\ue1a4";
+	public static final String TAG = "\ue183";
+	public static final String SPARKLES = "\ue417";
+	public static final String CLOUD_RAIN = "\ue092";
+	public static final String SUN = "\ue17c";
+	public static final String SCALING = "\ue2ec";
+	public static final String CPU = "\ue0ad";
+	public static final String INFO = "\ue0fe";
+	public static final String LINK = "\ue108";
+	public static final String HASH = "\ue0f2";
+	public static final String MOVE = "\ue125";
+	public static final String DROPLET = "\ue0b8";
+	public static final String HEART_PULSE = "\ue372";
+	public static final String ROCKET = "\ue286";
+	public static final String SLIDERS_HORIZONTAL = "\ue29a";
+	public static final String TRIANGLE_ALERT = "\ue193";
+	public static final String SKULL = "\ue221";
+	public static final String ACTIVITY = "\ue038";
+	public static final String VIBRATE = "\ue223";
+	public static final String PAINTBRUSH = "\ue2e7";
+	public static final String CIRCLE_CHECK = "\ue226";
+	public static final String CIRCLE_X = "\ue088";
+	public static final String BLOCKS = "\ue4ff";
+	public static final String TYPE = "\ue198";
+	public static final String TRENDING_UP = "\ue191";
+	public static final String SCAN = "\ue257";
+	public static final String POWER = "\ue144";
+	public static final String HEART = "\ue0f5";
+	public static final String PENCIL = "\ue1f9";
+	public static final String MINUS = "\ue120";
+	public static final String CIRCLE_DOT = "\ue349";
+
+	private Icons() {
+	}
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLADE Client</title>
+<meta name="description" content="A client-side PvP utility mod for Minecraft 1.21.11 on Fabric. Movable HUD, combat stats, custom visuals and themes, all in one menu.">
+<meta property="og:title" content="BLADE Client">
+<meta property="og:description" content="Movable HUD, combat stats, custom visuals and themes for Minecraft 1.21.11 on Fabric.">
+<link rel="icon" href="images/icon.png">
+<style>
+@font-face{font-family:Blade;src:url(fonts/ui.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Blade;src:url(fonts/bold.ttf);font-weight:600 700;font-display:swap}
+:root{color-scheme:dark;--a:#8b5cf6;--a2:#c084fc;--bg:#0f0e14;--ink:#f5f3fa;--on:#fff;--link:var(--a2);
+--mix:#fff;--sub:color-mix(in srgb,var(--ink) 68%,var(--bg));--card:color-mix(in srgb,var(--mix) 4%,var(--bg));
+--ctl:color-mix(in srgb,var(--mix) 10%,var(--bg));--line:color-mix(in srgb,var(--mix) 12%,var(--bg));--deep:color-mix(in srgb,#000 24%,var(--bg))}
+:root.light{color-scheme:light;--mix:#000;--link:var(--a);--deep:color-mix(in srgb,#000 4%,var(--bg))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Blade,Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link)}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.deep{background:var(--deep)}
+.sub{color:var(--sub);max-width:62ch;margin-top:12px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:4px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--sub);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:9px;font-weight:700;text-decoration:none;background:var(--ctl);color:var(--ink)}
+.btn.go{background:var(--a);color:var(--on)}
+.btn:hover{filter:brightness(1.12)}
+.hero{padding-block:clamp(32px,4.5vw,60px) clamp(48px,6vw,80px)}
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 56px;align-items:end;margin-bottom:clamp(24px,3.5vw,44px)}
+.top .sub{margin:0;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.req{font-size:14px;color:var(--sub);margin-top:14px}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1.7fr;gap:28px 56px;align-items:center}
+.two.flip{grid-template-columns:1.7fr 1fr}
+.two.flip .shot{order:-1}
+.keys{list-style:none;padding:0;margin-top:22px}
+.keys li{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--line);color:var(--sub)}
+.keys b{flex:0 0 116px;color:var(--ink)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.themes button{font:700 15px Blade,Inter,sans-serif;text-align:left;padding:18px;border-radius:12px;border:2px solid var(--line);background:var(--b);color:var(--t);cursor:pointer}
+.themes button::before{content:"";display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--p),var(--s));margin-bottom:34px}
+.themes button:hover,.themes button[aria-pressed=true]{border-color:var(--p)}
+.find{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 8px}
+#q{font:16px Blade,Inter,sans-serif;width:min(100%,400px);height:46px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--ctl);color:var(--ink)}
+#q::placeholder{color:var(--sub)}
+#n{color:var(--sub);font-size:14px}
+.cat{display:grid;grid-template-columns:200px 1fr;gap:14px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.cat:first-of-type{border-top:0}
+.cat>h3{font-size:21px}
+.cat ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px 28px}
+.cat li{color:var(--sub);font-size:15px;line-height:1.45}
+.cat b{display:block;color:var(--ink);font-size:16px}
+[hidden]{display:none!important}
+.steps{padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.steps li{counter-increment:s;border-top:3px solid var(--a);padding-top:16px;color:var(--sub)}
+.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.steps b::before{content:counter(s) ". "}
+code{font-size:.92em;overflow-wrap:anywhere;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:32px max(5vw,16px);color:var(--sub);font-size:14px}
+footer p+p{margin-top:6px}
+@media(max-width:800px){.top,.two,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip .shot{order:0}.cat{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header nav a:not(:last-child){display:none}.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.keys b{flex-basis:96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top"><img src="images/icon.png" width="32" height="32" alt="">BLADE</a>
+  <nav aria-label="Main"><a href="#hud">HUD</a><a href="#themes">Themes</a><a href="#modules">Modules</a><a href="#install">Install</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="in">
+  <div class="top">
+    <h1>See the whole fight on one screen</h1>
+    <div>
+      <p class="sub">BLADE is a client-side PvP utility mod for Minecraft Java. Movable HUD, combat stats, custom visuals and themes, all in one menu.</p>
+      <div class="acts"><a class="btn go" href="#install" data-repo="/releases">Download</a><a class="btn" href="#install" data-repo="" hidden>View on GitHub</a></div>
+      <p class="req">Minecraft 1.21.11, Fabric, Java 21</p>
+    </div>
+  </div>
+  <img class="shot" src="images/combat.png" width="1600" height="900" alt="A fight in Minecraft with BLADE showing the target's health, a combo counter, damage numbers, armor durability, potion effects and keystrokes">
+</div></section>
+
+<section class="band deep" id="hud"><div class="in two">
+  <div>
+    <h2>Put your HUD where you want it</h2>
+    <p class="sub">Drag, resize and snap 23 HUD elements in a live editor. Press Ctrl + P in game to open it.</p>
+    <ul class="keys">
+      <li><b>Drag</b>Move an element</li>
+      <li><b>Hold Shift</b>Skip snapping</li>
+      <li><b>Scroll</b>Resize, or pull the corner</li>
+      <li><b>Right-click</b>Turn it on or off</li>
+    </ul>
+  </div>
+  <img class="shot" loading="lazy" src="images/hud-editor.png" width="1600" height="900" alt="The HUD editor with the FPS counter selected and its settings open">
+</div></section>
+
+<section class="band"><div class="in two flip">
+  <div>
+    <h2>One menu for everything</h2>
+    <p class="sub">Press Right Shift to open it. Search covers every module and every setting, and each change is saved automatically.</p>
+    <p class="sub">Keep separate profiles for different servers and modes, switch in one click, and share them through the clipboard.</p>
+  </div>
+  <img class="shot" loading="lazy" src="images/menu.png" width="1600" height="900" alt="The BLADE menu on the Combat page">
+</div></section>
+
+<section class="band deep" id="themes"><div class="in">
+  <h2>Nine themes, or your own colors</h2>
+  <p class="sub">These are the presets in the mod. Pick one to try it on this page. In game you can also set your own colors, corner radius and scale.</p>
+  <div class="themes" id="presets"></div>
+</div></section>
+
+<section class="band" id="modules"><div class="in">
+  <h2>Every module</h2>
+  <div class="find"><input id="q" type="search" placeholder="Search modules" aria-label="Search modules"><span id="n" role="status"></span></div>
+  <div id="list">
+    <div class="cat"><h3>Combat</h3><ul>
+      <li><b>CPS Counter</b>Clicks per second for both mouse buttons</li>
+      <li><b>Hit Counter</b>Hits the server confirmed this session</li>
+      <li><b>Combo Counter</b>Consecutive hits without being hit back</li>
+      <li><b>Target HUD</b>Health, distance and gear of the entity you are fighting</li>
+      <li><b>Armor Status</b>Durability of your armor and held items</li>
+      <li><b>Potion Status</b>Active effects with level and time left</li>
+      <li><b>Custom Crosshair</b>Design your own crosshair with a live preview</li>
+      <li><b>Attack Indicator</b>Replaces the vanilla attack cooldown indicator</li>
+      <li><b>Totem Counter</b>Totems of Undying left in your inventory</li>
+      <li><b>Combat Notifications</b>Alerts for health, armor, totems and shields</li>
+      <li><b>Projectile Information</b>Ammo, draw strength and cooldown of held projectiles</li>
+    </ul></div>
+    <div class="cat"><h3>Movement</h3><ul>
+      <li><b>Sprint Display</b>Whether you are sprinting, sneaking, flying or gliding</li>
+      <li><b>Speed Display</b>How fast you are moving</li>
+      <li><b>Jump Statistics</b>Height, distance and count of your jumps</li>
+      <li><b>Movement Information</b>Velocity, ground state, fall distance and view angles</li>
+      <li><b>Direction HUD</b>Compass strip or text heading</li>
+      <li><b>Keybind Customization</b>Rebind movement keys without leaving the client</li>
+    </ul></div>
+    <div class="cat"><h3>Visuals</h3><ul>
+      <li><b>Hit Color</b>Tint of entities taking damage</li>
+      <li><b>Damage Indicators</b>Floating damage and healing numbers</li>
+      <li><b>Player Nametags</b>Health, ping and distance on visible nametags</li>
+      <li><b>Entity Highlight</b>Outline entities you can see directly</li>
+      <li><b>Custom HUD Colors</b>One palette for every HUD element</li>
+    </ul></div>
+    <div class="cat"><h3>Render</h3><ul>
+      <li><b>FPS Optimization</b>Skip drawing distant decorations and excess particles</li>
+      <li><b>Custom Particles</b>Extra hit particles, size, color and filters</li>
+      <li><b>View Bobbing</b>Separate camera and hand bobbing strength</li>
+      <li><b>Weather Customization</b>Choose the weather you see</li>
+      <li><b>Time Display</b>World time and day, with an optional fixed sky</li>
+      <li><b>GUI Scale Options</b>Size of the game's interface, the HUD and this menu</li>
+      <li><b>Visual Performance</b>Quick access to the video settings that cost the most FPS</li>
+    </ul></div>
+    <div class="cat"><h3>HUD</h3><ul>
+      <li><b>FPS Counter</b>Live frame rate, updated four times a second</li>
+      <li><b>Ping Display</b>Latency to the current server</li>
+      <li><b>Coordinates</b>Your current position</li>
+      <li><b>Keystrokes</b>Movement keys and mouse buttons as you press them</li>
+      <li><b>Clock</b>Your local time</li>
+      <li><b>Biome Display</b>The biome you are standing in</li>
+      <li><b>Server Information</b>Address, player count and time connected</li>
+      <li><b>Session Statistics</b>Kills, deaths and play time since launch</li>
+    </ul></div>
+    <div class="cat"><h3>Misc</h3><ul>
+      <li><b>Module Configuration</b>Turn whole categories on or off</li>
+      <li><b>Keybind Manager</b>Every BLADE keybind in one list</li>
+      <li><b>Configuration Profiles</b>Separate setups for different servers or modes</li>
+      <li><b>Notification Settings</b>Where, how long and how loud alerts appear</li>
+      <li><b>GUI Animation Settings</b>Motion in menus and the HUD editor</li>
+      <li><b>Reset Settings</b>Restore defaults for part or all of the client</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band deep"><div class="in two">
+  <div>
+    <h2>Fair play</h2>
+    <p class="sub">BLADE does not aim, click or move for you. Entity Highlight only outlines entities you can already see, nametags keep their normal visibility, and weather and time changes are visual only.</p>
+    <p class="sub">Servers set their own rules, so check them before you join.</p>
+  </div>
+  <img class="shot" loading="lazy" src="images/crosshair.png" width="1600" height="900" alt="The custom crosshair settings page">
+</div></section>
+
+<section class="band" id="install"><div class="in">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li><b>Get Fabric</b>Install <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.17 or newer for Minecraft 1.21.11.</li>
+    <li><b>Download two files</b>Get <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for 1.21.11 and the BLADE jar from <a data-repo="/releases">Releases</a> on GitHub.</li>
+    <li><b>Add them and play</b>Put both in your <code>.minecraft/mods</code> folder, start the game and press Right Shift.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>BLADE Client is all rights reserved. It includes the <a href="https://rsms.me/inter/">Inter</a> font (<a href="fonts/Inter-OFL.txt">SIL Open Font License</a>) and <a href="https://lucide.dev/">Lucide</a> icons (ISC License).</p>
+  <p>Not affiliated with or endorsed by Mojang or Microsoft.</p>
+</div></footer>
+
+<script>
+{
+  // Found automatically on https://<owner>.github.io/<repo>/. Set this if you use a custom domain.
+  let repo = '';
+  const host = location.hostname.match(/^(.+)\.github\.io$/);
+  if (!repo && host) repo = `https://github.com/${host[1]}/${location.pathname.split('/')[1] || location.hostname}`;
+  if (repo) for (const a of document.querySelectorAll('[data-repo]')) { a.href = repo + a.dataset.repo; a.hidden = false; }
+
+  // Same palettes as ThemePresets.java
+  const presets = [
+    ['Violet Edge', '#8b5cf6', '#c084fc', '#0f0e14'], ['Midnight', '#6366f1', '#818cf8', '#0b0d17'], ['Crimson', '#e11d48', '#fb7185', '#130d10'],
+    ['Ocean', '#0ea5e9', '#22d3ee', '#0b1116'], ['Emerald', '#10b981', '#6ee7b7', '#0c1210'], ['Ember', '#f97316', '#fbbf24', '#14100c'],
+    ['Sakura', '#ec4899', '#f9a8d4', '#140e13'], ['Graphite', '#9ca3af', '#e5e7eb', '#101012'], ['Daylight', '#7c3aed', '#a855f7', '#f1f0f6']];
+  const darkText = new Set(['Ocean', 'Emerald', 'Ember', 'Sakura', 'Graphite']);
+  const box = document.getElementById('presets'), root = document.documentElement;
+  const pick = i => {
+    const [name, p, s, b] = presets[i], light = name === 'Daylight';
+    root.classList.toggle('light', light);
+    for (const [k, v] of Object.entries({ a: p, a2: s, bg: b, ink: light ? '#1b1823' : '#f5f3fa', on: darkText.has(name) ? '#15131c' : '#fff' })) root.style.setProperty('--' + k, v);
+    [...box.children].forEach((c, j) => c.setAttribute('aria-pressed', j === i));
+  };
+  box.innerHTML = presets.map(([n, p, s, b]) => `<button type="button" style="--p:${p};--s:${s};--b:${b};--t:${n === 'Daylight' ? '#1b1823' : '#fff'}">${n}</button>`).join('');
+  [...box.children].forEach((c, i) => c.onclick = () => pick(i));
+  pick(0);
+
+  const q = document.getElementById('q'), n = document.getElementById('n'), items = [...document.querySelectorAll('.cat li')];
+  const filter = () => {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of items) { li.hidden = !li.textContent.toLowerCase().includes(t); shown += !li.hidden; }
+    for (const c of document.querySelectorAll('.cat')) c.hidden = !c.querySelector('li:not([hidden])');
+    n.textContent = shown ? `${shown} module${shown === 1 ? '' : 's'}` : 'No modules match';
+  };
+  q.oninput = filter;
+  filter();
+}
+</script>
+</body>
+</html>

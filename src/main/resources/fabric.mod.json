@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "blade",
+  "version": "${version}",
+  "name": "BLADE",
+  "description": "A customizable client-side PvP HUD and utility client.",
+  "authors": ["BLADE"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/blade/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.blade.client.BladeClient"]
+  },
+  "mixins": ["blade.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

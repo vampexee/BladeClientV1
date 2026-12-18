@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "dev.blade.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ClientPlayNetworkHandlerMixin",
+    "DrawContextAccessor",
+    "EntityRendererMixin",
+    "EntityRenderManagerMixin",
+    "GameRendererMixin",
+    "InactivityFpsLimiterMixin",
+    "InGameHudMixin",
+    "KeyboardMixin",
+    "LabelCommandsMixin",
+    "MouseMixin",
+    "OverlayTextureAccessor",
+    "ParticleManagerMixin",
+    "SkyRenderingMixin",
+    "WeatherRenderingMixin",
+    "WorldEnvironmentMixin",
+    "WorldMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
